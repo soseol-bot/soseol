@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>소설 Discord Bot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="소설.png" type="image/png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Pretendard,sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+.hero{min-height:100vh;padding:60px 120px}
+.hero-top{display:flex;align-items:center;gap:32px;border-bottom:2px solid #fff;padding-bottom:16px}
+.logo{font-size:36px;font-weight:800}
+.top-links span{font-size:18px;margin-right:20px;cursor:pointer;opacity:.7}
+.top-links span:hover{opacity:1}
+.hero-content{display:flex;justify-content:space-between;align-items:center;margin-top:100px;gap:60px}
+.hero-text h1{font-size:64px;line-height:1.25}
+.invite-btn{margin-top:40px;display:inline-block;padding:20px 52px;border-radius:999px;background:#fff;color:#000;font-weight:800;text-decoration:none;font-size:20px;transition:.3s}
+.invite-btn:hover{transform:translateY(-4px);opacity:.85}
+.character{width:300px}
+.features{display:flex;justify-content:center;gap:60px;padding:180px 120px}
+.card{background:#fff;color:#000;border-radius:26px;padding:44px;width:340px;opacity:0;transform:translateY(80px);transition:.8s}
+.card.show{opacity:1;transform:translateY(0)}
+.card h2{font-size:36px;margin-bottom:16px}
+.card p{font-size:18px;margin-bottom:22px;line-height:1.6}
+.card ul{list-style:none;font-size:18px;line-height:1.8}
+.ending{padding:220px 20px;text-align:center;opacity:0;transform:translateY(100px);transition:1.2s}
+.ending.show{opacity:1;transform:translateY(0)}
+.ending h2{font-size:48px;margin-bottom:14px}
+.ending p{font-size:26px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:999}
+.modal.show{display:flex}
+.modal-box{background:#0c0c0c;border-radius:28px;width:92%;max-width:920px;max-height:82vh;display:flex;flex-direction:column;position:relative}
+.modal-header{padding:28px 36px;font-size:30px;font-weight:800;border-bottom:1px solid #2a2a2a}
+.modal-body{padding:32px;overflow-y:auto}
+.modal-body pre{white-space:pre-wrap;font-size:16px;line-height:2;color:#eaeaea;font-family:Consolas,monospace}
+.modal-body::-webkit-scrollbar{width:8px}
+.modal-body::-webkit-scrollbar-track{background:transparent}
+.modal-body::-webkit-scrollbar-thumb{background:#444;border-radius:10px}
+.modal-body::-webkit-scrollbar-thumb:hover{background:#666}
+.modal-close{position:absolute;top:26px;right:34px;font-size:28px;cursor:pointer;opacity:.7}
+.modal-close:hover{opacity:1}
+@media(max-width:1024px){
+.hero{padding:50px 60px}
+.hero-content{flex-direction:column;text-align:center}
+.hero-text h1{font-size:54px}
+.character{width:260px}
+.features{flex-direction:column;align-items:center;padding:140px 40px}
+.card{width:100%;max-width:420px}
+}
+@media(max-width:768px){
+.hero{padding:40px 26px}
+.logo{font-size:30px}
+.hero-text h1{font-size:42px}
+.invite-btn{font-size:18px;padding:18px 44px}
+.character{width:220px}
+.features{padding:120px 26px;gap:40px}
+.card{padding:34px}
+.card h2{font-size:30px}
+.card p,.card ul{font-size:16px}
+.ending{padding:180px 20px}
+.ending h2{font-size:38px}
+.ending p{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-top">
+    <span class="logo">소설</span>
+    <div class="top-links">
+      <span id="termsBtn" onclick="openModal('terms')">이용약관</span>
+      <span id="privacyBtn" onclick="openModal('privacy')">개인정보 보호정책</span>
+      <span id="langBtn" onclick="toggleLanguage()">English</span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>봇 하나로<br>관리를 한번에</h1>
+      <a class="invite-btn" target="_blank" href="https://discord.com/oauth2/authorize?client_id=1454284972176441435">봇 초대</a>
+    </div>
+    <img src="소설.png" class="character">
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h2>이벤트</h2>
+    <p>여러가지 이벤트 관련<br>기능이 지원됩니다!</p>
+    <ul>
+      <li>/이벤트개최</li>
+      <li>/이벤트종료</li>
+      <li>/이벤트공지</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>역할</h2>
+    <p>역할을 지급하고 제거 할 수 있는<br>기능이 지원됩니다</p>
+    <ul>
+      <li>/역할지급</li>
+      <li>/역할제거</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>그 외</h2>
+    <p>관리를 편리하게 할 수 있는<br>다른 기능들이 지원됩니다!</p>
+    <ul>
+      <li>/청소</li>
+      <li>/도배</li>
+      <li>/초대링크</li>
+      <li>...</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ending">
+  <h2>서버 관리를 간편하게</h2>
+  <p>- 소설 -</p>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-header" id="modalTitle"></div>
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="modal-body">
+      <pre id="modalContent"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+const cards=document.querySelectorAll('.card')
+const ending=document.querySelector('.ending')
+const observer=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){if(x.target.classList.contains('card')){const i=[...cards].indexOf(x.target);setTimeout(()=>x.target.classList.add('show'),i*220)}else x.target.classList.add('show')}})},{threshold:.25})
+cards.forEach(c=>observer.observe(c))
+observer.observe(ending)
+
+const modal=document.getElementById('modal')
+const title=document.getElementById('modalTitle')
+const content=document.getElementById('modalContent')
+let currentLang='ko'
+
+const MODALS={
+terms:{ko:`본 서비스는 Discord 서버 관리를 보조하기 위한 무료 봇 서비스입니다.
+
+채팅 관리, 이벤트 운영, 자동 제재, 로그 기록 기능을 제공합니다.
+이용자는 본 서비스를 합법적인 목적에 한하여 사용해야 합니다.
+
+서버 관리자 설정에 따라 경고, 타임아웃, 킥, 밴이 적용될 수 있으며
+이에 대한 책임은 각 서버 운영자에게 있습니다.
+
+본 서비스 및 웹 페이지는 무료로 제공되며,
+서비스 이용으로 발생하는 직접적·간접적 손해에 대해
+제작자는 책임을 지지 않습니다.
+
+서비스는 있는 그대로 제공되며
+사전 공지 없이 변경되거나 중단될 수 있습니다.
+
+본 약관에 동의하지 않을 경우
+본 서비스 이용을 중단해야 합니다.`,
+en:`This service is a free Discord bot for assisting server management.
+
+It provides chat management, event operations, automatic sanctions, and logging.
+Users must use the service for lawful purposes only.
+
+Warnings, timeouts, kicks, and bans may apply based on server admin settings.
+Responsibility lies with each server administrator.
+
+This service and website are free.
+The creator is not responsible for direct or indirect damages from usage.
+
+The service is provided as-is and may change or be discontinued without notice.
+
+If you do not agree to the terms, you must stop using this service.`},
+privacy:{ko:`본 서비스는 서비스 제공을 위해 최소한의 정보만을 처리합니다.
+
+Discord 사용자 ID, 서버 ID, 메시지 ID,
+경고 기록 및 이벤트 참여 정보가 포함될 수 있습니다.
+
+메시지 내용은 관리 및 로그 기능을 위해
+일시적으로 처리될 수 있습니다.
+
+수집된 정보는 서버 관리 목적 외에는
+사용되지 않으며 제3자에게 제공되지 않습니다.
+
+서버에서 봇 제거 시
+관련 데이터는 합리적인 범위 내에서 삭제됩니다.
+
+완전한 보안을 보장하지 않으며
+이에 대한 책임은 제한됩니다.`,
+en:`This service processes minimal information for operation.
+
+It may include Discord user ID, server ID, message ID,
+warning logs, and event participation info.
+
+Message content may be temporarily processed for management and logging.
+
+Collected info is not used for other purposes and not shared with third parties.
+
+When the bot is removed, relevant data will be deleted reasonably.
+
+Complete security is not guaranteed and responsibility is limited.`}
+}
+
+function openModal(type){
+modal.classList.add('show')
+document.body.style.overflow='hidden'
+title.innerText=type==='terms'?(currentLang==='ko'?'이용약관':'Terms of Service'):(currentLang==='ko'?'개인정보 보호정책':'Privacy Policy')
+content.innerText=currentLang==='ko'?MODALS[type].ko:MODALS[type].en
+}
+
+function closeModal(){
+modal.classList.remove('show')
+document.body.style.overflow=''
+}
+
+function toggleLanguage(){
+currentLang=currentLang==='ko'?'en':'ko'
+document.getElementById('langBtn').innerText=currentLang==='ko'?'English':'한국어'
+document.getElementById('termsBtn').innerText=currentLang==='ko'?'이용약관':'Terms of Service'
+document.getElementById('privacyBtn').innerText=currentLang==='ko'?'개인정보 보호정책':'Privacy Policy'
+if(currentLang==='en'){
+document.querySelector('.logo').innerText='Soseol'
+document.querySelector('.hero-text h1').innerHTML='Manage your server<br>with a single bot'
+document.querySelector('.invite-btn').innerText='Invite Bot'
+document.querySelector('.features .card:nth-child(1) h2').innerText='Events'
+document.querySelector('.features .card:nth-child(1) p').innerHTML='Various event-related<br>features are supported!'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(1)').innerText='/이벤트개최'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(2)').innerText='/이벤트종료'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(3)').innerText='/이벤트공지'
+document.querySelector('.features .card:nth-child(2) h2').innerText='Roles'
+document.querySelector('.features .card:nth-child(2) p').innerHTML='You can grant and remove roles'
+document.querySelector('.features .card:nth-child(2) ul li:nth-child(1)').innerText='/역활지급'
+document.querySelector('.features .card:nth-child(2) ul li:nth-child(2)').innerText='/역활제거'
+document.querySelector('.features .card:nth-child(3) h2').innerText='Others'
+document.querySelector('.features .card:nth-child(3) p').innerHTML='Other features to manage your server!'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(1)').innerText='/청소'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(2)').innerText='/도배'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(3)').innerText='/초대링크'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(4)').innerText='...'
+document.querySelector('.ending h2').innerText='Manage your server easily'
+document.querySelector('.ending p').innerText='- Soseol -'
+}else{
+document.querySelector('.logo').innerText='소설'
+document.querySelector('.hero-text h1').innerHTML='봇 하나로<br>관리를 한번에'
+document.querySelector('.invite-btn').innerText='봇 초대'
+document.querySelector('.features .card:nth-child(1) h2').innerText='이벤트'
+document.querySelector('.features .card:nth-child(1) p').innerHTML='여러가지 이벤트 관련<br>기능이 지원됩니다!'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(1)').innerText='/이벤트개최'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(2)').innerText='/이벤트종료'
+document.querySelector('.features .card:nth-child(1) ul li:nth-child(3)').innerText='/이벤트공지'
+document.querySelector('.features .card:nth-child(2) h2').innerText='역할'
+document.querySelector('.features .card:nth-child(2) p').innerHTML='역할을 지급하고 제거 할 수 있는<br>기능이 지원됩니다'
+document.querySelector('.features .card:nth-child(2) ul li:nth-child(1)').innerText='/역할지급'
+document.querySelector('.features .card:nth-child(2) ul li:nth-child(2)').innerText='/역할제거'
+document.querySelector('.features .card:nth-child(3) h2').innerText='그 외'
+document.querySelector('.features .card:nth-child(3) p').innerHTML='관리를 편리하게 할 수 있는<br>다른 기능들이 지원됩니다!'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(1)').innerText='/청소'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(2)').innerText='/도배'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(3)').innerText='/초대링크'
+document.querySelector('.features .card:nth-child(3) ul li:nth-child(4)').innerText='...'
+document.querySelector('.ending h2').innerText='서버 관리를 간편하게'
+document.querySelector('.ending p').innerText='- 소설 -'
+}
+}
+</script>
+
+</body>
+</html>
